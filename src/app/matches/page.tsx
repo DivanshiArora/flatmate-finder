@@ -60,16 +60,16 @@ function MatchCard({ profile, compatibilityScore, isSelected, onSelect }: MatchC
     <button
       type="button"
       onClick={() => onSelect(profile.id)}
-      className={`w-full rounded-2xl border p-4 text-left shadow-xs transition active:scale-[0.99] ${
+      className={`w-full rounded-3xl border bg-white p-4 text-left transition active:scale-[0.99] ${
         isSelected
-          ? 'border-indigo-500 bg-indigo-50/40 ring-2 ring-indigo-500/20 dark:border-indigo-400 dark:bg-indigo-950/30'
-          : 'border-zinc-200 bg-white hover:border-zinc-300 dark:border-zinc-800 dark:bg-zinc-900 dark:hover:border-zinc-700'
+          ? 'border-[#E85D4A] ring-2 ring-[#E85D4A]/20 shadow-[0_10px_28px_-14px_rgba(232,93,74,0.35)]'
+          : 'border-[#ECE8E0] shadow-[0_6px_22px_-12px_rgba(30,36,43,0.1)] hover:border-[#DCD6CA]'
       }`}
     >
       <div className="flex items-start gap-3.5">
         <div
           aria-hidden="true"
-          className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-indigo-600 text-sm font-bold text-white"
+          className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-[#E85D4A] to-[#D44D3A] text-sm font-bold text-white shadow-xs"
         >
           {getInitials(profile.name)}
         </div>
@@ -77,16 +77,16 @@ function MatchCard({ profile, compatibilityScore, isSelected, onSelect }: MatchC
         <div className="min-w-0 flex-1">
           <div className="flex items-start justify-between gap-2">
             <div className="min-w-0">
-              <h2 className="truncate text-base font-bold tracking-tight">
+              <h2 className="truncate text-base font-bold tracking-tight text-slate-900">
                 {profile.name}, {profile.age}
               </h2>
-              <div className="mt-0.5 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-zinc-500 dark:text-zinc-400">
+              <div className="mt-0.5 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-slate-500">
                 <span className="inline-flex items-center gap-1">
-                  <MapPin className="h-3.5 w-3.5 text-indigo-500" aria-hidden="true" />
+                  <MapPin className="h-3.5 w-3.5 text-[#E85D4A]" aria-hidden="true" />
                   {profile.location}
                 </span>
                 <span className="inline-flex items-center gap-0.5">
-                  <IndianRupee className="h-3.5 w-3.5 text-indigo-500" aria-hidden="true" />
+                  <IndianRupee className="h-3.5 w-3.5 text-[#E85D4A]" aria-hidden="true" />
                   {profile.budget.toLocaleString('en-IN')}/mo
                 </span>
               </div>
@@ -103,20 +103,20 @@ function MatchCard({ profile, compatibilityScore, isSelected, onSelect }: MatchC
             )}
           </div>
 
-          <div className="mt-3 flex items-center justify-between gap-2 rounded-xl bg-zinc-50 px-3 py-2 dark:bg-zinc-950">
-            <p className="truncate text-xs text-zinc-600 dark:text-zinc-300">
+          <div className="mt-3 flex items-center justify-between gap-2 rounded-2xl border border-[#F1EDE5] bg-[#FAF9F6] px-3 py-2">
+            <p className="truncate text-xs text-slate-600">
               {lastMessage ? (
                 <>
-                  <span className="font-semibold text-zinc-800 dark:text-zinc-100">You: </span>
+                  <span className="font-semibold text-slate-900">You: </span>
                   {lastMessage.text}
                 </>
               ) : (
-                <span className="text-zinc-500 dark:text-zinc-400">
+                <span className="text-slate-500">
                   Tap to start chatting & suggest a meetup
                 </span>
               )}
             </p>
-            <span className="inline-flex shrink-0 items-center gap-1 text-xs font-semibold text-indigo-600 dark:text-indigo-400">
+            <span className="inline-flex shrink-0 items-center gap-1 text-xs font-semibold text-[#E85D4A]">
               <MessageCircle className="h-3.5 w-3.5" aria-hidden="true" />
               <span>Chat</span>
             </span>
@@ -201,7 +201,7 @@ function ChatDrawer({ match, compatibilityScore, onClose }: ChatDrawerProps) {
 
   return (
     <div
-      className="fixed inset-0 z-40 flex items-end justify-end bg-black/40 backdrop-blur-[2px] sm:items-stretch"
+      className="fixed inset-0 z-40 flex items-end justify-end bg-slate-900/35 backdrop-blur-[2px] sm:items-stretch"
       onClick={onClose}
     >
       <section
@@ -209,20 +209,20 @@ function ChatDrawer({ match, compatibilityScore, onClose }: ChatDrawerProps) {
         aria-modal="true"
         aria-label={`Chat with ${match.name}`}
         onClick={(event) => event.stopPropagation()}
-        className="flex h-[88vh] w-full flex-col rounded-t-3xl border-t border-zinc-200 bg-white shadow-2xl dark:border-zinc-800 dark:bg-zinc-900 sm:h-full sm:max-w-md sm:rounded-none sm:border-t-0 sm:border-l"
+        className="flex h-[88vh] w-full flex-col rounded-t-3xl border-t border-[#ECE8E0] bg-white shadow-2xl sm:h-full sm:max-w-md sm:rounded-none sm:border-t-0 sm:border-l"
       >
         {/* Drawer Header */}
-        <div className="flex items-center justify-between gap-3 border-b border-zinc-100 px-4 py-3.5 dark:border-zinc-800 sm:px-5">
+        <div className="flex items-center justify-between gap-3 border-b border-[#F1EDE5] bg-white px-4 py-3.5 sm:px-5">
           <div className="flex min-w-0 items-center gap-3">
             <div
               aria-hidden="true"
-              className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-indigo-600 text-xs font-bold text-white"
+              className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-[#E85D4A] to-[#D44D3A] text-xs font-bold text-white"
             >
               {getInitials(match.name)}
             </div>
             <div className="min-w-0">
               <div className="flex items-center gap-2">
-                <h2 className="truncate text-sm font-bold">{match.name}</h2>
+                <h2 className="truncate text-sm font-bold text-slate-900">{match.name}</h2>
                 {compatibilityScore !== null && (
                   <span
                     className={`rounded-full border px-2 py-0.5 text-[10px] font-bold ${getMatchBadgeClasses(
@@ -233,7 +233,7 @@ function ChatDrawer({ match, compatibilityScore, onClose }: ChatDrawerProps) {
                   </span>
                 )}
               </div>
-              <p className="truncate text-xs text-zinc-500 dark:text-zinc-400">
+              <p className="truncate text-xs text-slate-500">
                 {match.location} · ₹{match.budget.toLocaleString('en-IN')}/mo
               </p>
             </div>
@@ -243,17 +243,17 @@ function ChatDrawer({ match, compatibilityScore, onClose }: ChatDrawerProps) {
             type="button"
             onClick={onClose}
             aria-label="Close chat"
-            className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-zinc-500 transition hover:bg-zinc-100 hover:text-zinc-900 dark:text-zinc-400 dark:hover:bg-zinc-800 dark:hover:text-zinc-100"
+            className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-slate-500 transition hover:bg-[#F5F2EC] hover:text-slate-900"
           >
             <X className="h-5 w-5" aria-hidden="true" />
           </button>
         </div>
 
         {/* Messages Area */}
-        <div className="flex-1 space-y-3 overflow-y-auto bg-zinc-50/70 p-4 dark:bg-zinc-950/60 sm:p-5">
-          <div className="rounded-2xl border border-zinc-200/80 bg-white p-3.5 text-xs text-zinc-600 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-300">
-            <div className="mb-1 flex items-center gap-1.5 font-semibold text-zinc-800 dark:text-zinc-100">
-              <Sparkles className="h-3.5 w-3.5 text-indigo-500" aria-hidden="true" />
+        <div className="flex-1 space-y-3 overflow-y-auto bg-[#FAF9F6] p-4 sm:p-5">
+          <div className="rounded-2xl border border-[#ECE8E0] bg-white p-3.5 text-xs text-slate-600 shadow-2xs">
+            <div className="mb-1 flex items-center gap-1.5 font-semibold text-slate-900">
+              <Sparkles className="h-3.5 w-3.5 text-[#E85D4A]" aria-hidden="true" />
               <span>You matched with {match.name}</span>
             </div>
             <p className="leading-relaxed">{match.bio}</p>
@@ -261,7 +261,7 @@ function ChatDrawer({ match, compatibilityScore, onClose }: ChatDrawerProps) {
 
           {messages.length === 0 ? (
             <div className="py-8 text-center">
-              <p className="text-xs font-medium text-zinc-500 dark:text-zinc-400">
+              <p className="text-xs font-medium text-slate-500">
                 No messages yet. Say hello or tap &ldquo;Suggest Meetup&rdquo; below to break the
                 ice.
               </p>
@@ -270,10 +270,10 @@ function ChatDrawer({ match, compatibilityScore, onClose }: ChatDrawerProps) {
             <div className="space-y-2.5">
               {messages.map((message) => (
                 <div key={message.id} className="flex flex-col items-end">
-                  <div className="max-w-[85%] rounded-2xl rounded-br-sm bg-indigo-600 px-3.5 py-2.5 text-sm leading-relaxed text-white shadow-xs">
+                  <div className="max-w-[85%] rounded-2xl rounded-br-sm bg-[#E85D4A] px-3.5 py-2.5 text-sm leading-relaxed text-white shadow-xs">
                     {message.text}
                   </div>
-                  <span className="mt-1 px-1 text-[10px] text-zinc-400">
+                  <span className="mt-1 px-1 text-[10px] text-slate-400">
                     {formatMessageTime(message.timestamp)}
                   </span>
                 </div>
@@ -284,21 +284,21 @@ function ChatDrawer({ match, compatibilityScore, onClose }: ChatDrawerProps) {
         </div>
 
         {/* Composer */}
-        <div className="border-t border-zinc-200 bg-white p-3.5 dark:border-zinc-800 dark:bg-zinc-900 sm:p-4">
+        <div className="border-t border-[#ECE8E0] bg-white p-3.5 sm:p-4">
           <div className="mb-2.5 flex items-center justify-between gap-2">
             <button
               type="button"
               onClick={handleSuggestMeetup}
-              className="inline-flex items-center gap-1.5 rounded-full border border-indigo-200 bg-indigo-50 px-3 py-1.5 text-xs font-semibold text-indigo-700 transition hover:bg-indigo-100 active:scale-[0.98] dark:border-indigo-800 dark:bg-indigo-950/60 dark:text-indigo-300 dark:hover:bg-indigo-950"
+              className="inline-flex items-center gap-1.5 rounded-full border border-[#F6C8C0] bg-[#FFF1EE] px-3 py-1.5 text-xs font-semibold text-[#C84331] transition hover:bg-[#FDE4DF] active:scale-[0.98]"
             >
-              <Coffee className="h-3.5 w-3.5" aria-hidden="true" />
+              <Coffee className="h-3.5 w-3.5 text-[#E85D4A]" aria-hidden="true" />
               <span>Suggest Meetup</span>
             </button>
-            <span className="text-[11px] text-zinc-400">Saved locally</span>
+            <span className="text-[11px] text-slate-400">Saved locally</span>
           </div>
 
           {storageError && (
-            <p className="mb-2 text-xs text-red-600 dark:text-red-400">{storageError}</p>
+            <p className="mb-2 text-xs font-medium text-red-600">{storageError}</p>
           )}
 
           <form onSubmit={handleSubmit} className="flex items-end gap-2">
@@ -318,13 +318,13 @@ function ChatDrawer({ match, compatibilityScore, onClose }: ChatDrawerProps) {
                 }
               }}
               placeholder={`Message ${match.name.split(' ')[0]}...`}
-              className="min-h-11 flex-1 resize-none rounded-xl border border-zinc-300 bg-zinc-50 px-3.5 py-2.5 text-sm outline-none transition focus:border-indigo-500 focus:bg-white focus:ring-2 focus:ring-indigo-500/20 dark:border-zinc-700 dark:bg-zinc-950 dark:focus:bg-zinc-950"
+              className="min-h-11 flex-1 resize-none rounded-xl border border-[#E2DDD4] bg-[#FAF9F6] px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 outline-none transition focus:border-[#E85D4A] focus:bg-white focus:ring-2 focus:ring-[#E85D4A]/20"
             />
             <button
               type="submit"
               disabled={!draft.trim()}
               aria-label="Send message"
-              className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-indigo-600 text-white shadow-xs transition hover:bg-indigo-500 disabled:cursor-not-allowed disabled:opacity-45"
+              className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#E85D4A] text-white shadow-xs transition hover:bg-[#D44D3A] disabled:cursor-not-allowed disabled:opacity-45"
             >
               <Send className="h-4 w-4" aria-hidden="true" />
             </button>
@@ -371,19 +371,19 @@ export default function MatchesPage() {
   );
 
   return (
-    <div className="min-h-screen bg-zinc-50 text-zinc-900 dark:bg-zinc-950 dark:text-zinc-100">
+    <div className="min-h-screen bg-[#FAF9F6] text-slate-900">
       <TopNav matchCount={matchedProfiles.length} />
 
       <main className="mx-auto w-full max-w-lg px-4 py-6 sm:py-8">
         <header className="mb-5 flex items-end justify-between gap-3">
           <div>
-            <h1 className="text-2xl font-bold tracking-tight">Your Matches</h1>
-            <p className="mt-1 text-sm text-zinc-600 dark:text-zinc-400">
+            <h1 className="text-2xl font-bold tracking-tight text-slate-900">Your Matches</h1>
+            <p className="mt-1 text-sm text-slate-600">
               Tap any flatmate to message them or suggest a coffee meetup.
             </p>
           </div>
           {isHydrated && matchedProfiles.length > 0 && (
-            <span className="shrink-0 rounded-full bg-indigo-50 px-3 py-1 text-xs font-semibold text-indigo-700 dark:bg-indigo-950/60 dark:text-indigo-300">
+            <span className="shrink-0 rounded-full border border-[#F6C8C0] bg-[#FFF1EE] px-3 py-1 text-xs font-semibold text-[#C84331]">
               {matchedProfiles.length} {matchedProfiles.length === 1 ? 'match' : 'matches'}
             </span>
           )}
@@ -394,25 +394,25 @@ export default function MatchesPage() {
             {[0, 1].map((item) => (
               <div
                 key={item}
-                className="animate-pulse rounded-2xl border border-zinc-200 bg-white p-4 dark:border-zinc-800 dark:bg-zinc-900"
+                className="animate-pulse rounded-3xl border border-[#ECE8E0] bg-white p-4 shadow-xs"
               >
                 <div className="flex items-center gap-3">
-                  <div className="h-12 w-12 rounded-2xl bg-zinc-200 dark:bg-zinc-800" />
+                  <div className="h-12 w-12 rounded-2xl bg-[#EFECE4]" />
                   <div className="flex-1 space-y-2">
-                    <div className="h-4 w-36 rounded bg-zinc-200 dark:bg-zinc-800" />
-                    <div className="h-3 w-48 rounded bg-zinc-200 dark:bg-zinc-800" />
+                    <div className="h-4 w-36 rounded bg-[#EFECE4]" />
+                    <div className="h-3 w-48 rounded bg-[#EFECE4]" />
                   </div>
                 </div>
               </div>
             ))}
           </div>
         ) : matchedProfiles.length === 0 ? (
-          <section className="rounded-2xl border border-zinc-200 bg-white p-6 text-center shadow-sm dark:border-zinc-800 dark:bg-zinc-900">
-            <div className="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-full bg-indigo-50 text-indigo-600 dark:bg-indigo-950/60 dark:text-indigo-300">
+          <section className="rounded-3xl border border-[#ECE8E0] bg-white p-6 text-center shadow-[0_10px_30px_-14px_rgba(30,36,43,0.12)] sm:p-8">
+            <div className="mx-auto mb-3.5 flex h-12 w-12 items-center justify-center rounded-2xl bg-[#FFF1EE] text-[#E85D4A]">
               <Heart className="h-6 w-6" aria-hidden="true" />
             </div>
-            <h2 className="text-lg font-bold tracking-tight">No matches yet</h2>
-            <p className="mt-2 text-sm text-zinc-600 dark:text-zinc-400">
+            <h2 className="text-lg font-bold tracking-tight text-slate-900">No matches yet</h2>
+            <p className="mt-2 text-sm leading-relaxed text-slate-600">
               Explore flatmate profiles in Discover and tap Connect on anyone you&apos;d like to
               room with.
             </p>
@@ -420,7 +420,7 @@ export default function MatchesPage() {
             <div className="mt-5 flex flex-col gap-2.5 sm:flex-row sm:justify-center">
               <Link
                 href={myProfile ? '/discover' : '/'}
-                className="inline-flex h-11 items-center justify-center gap-2 rounded-xl bg-indigo-600 px-5 text-sm font-semibold text-white transition hover:bg-indigo-500"
+                className="inline-flex h-11 items-center justify-center gap-2 rounded-2xl bg-[#E85D4A] px-5 text-sm font-semibold text-white shadow-sm shadow-[#E85D4A]/25 transition hover:bg-[#D44D3A]"
               >
                 {myProfile ? (
                   <>

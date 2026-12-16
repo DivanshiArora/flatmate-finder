@@ -118,10 +118,10 @@ export function getInitials(name: string): string {
 
 export function getMatchBadgeClasses(score: number): string {
   if (score >= 75) {
-    return 'border-emerald-200 bg-emerald-50 text-emerald-700 dark:border-emerald-800/80 dark:bg-emerald-950/60 dark:text-emerald-300';
+    return 'border-emerald-200 bg-emerald-50 text-emerald-700';
   }
   if (score >= 50) {
-    return 'border-indigo-200 bg-indigo-50 text-indigo-700 dark:border-indigo-800/80 dark:bg-indigo-950/60 dark:text-indigo-300';
+    return 'border-[#F6C8C0] bg-[#FFF1EE] text-[#C84331]';
   }
-  return 'border-amber-200 bg-amber-50 text-amber-700 dark:border-amber-800/80 dark:bg-amber-950/60 dark:text-amber-300';
+  return 'border-amber-200 bg-amber-50 text-amber-700';
 }
